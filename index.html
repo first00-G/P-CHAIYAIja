@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MathLab Pro+ | Competition Ultimate</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;900&display=swap" rel="stylesheet">
+<style>
+:root{
+ --primary:#204df3;
+ --secondary:#34b7ac;
+ --bg:#1a1b1d;
+ --card:#55d3f3;
+ --text:#4d4949;
+}
+body{
+ margin:0;
+ font-family:'Sarabun',sans-serif;
+ background:linear-gradient(135deg,#fdfdfd,#dce3f2);
+ color:var(--text);
+}
+header{
+ background:linear-gradient(135deg,#29a9c0,#129a8f);
+ color:#fff;
+ padding:70px 20px;
+ text-align:center;
+ min-height:200px;
+}
+header h1{
+ font-size:4.5rem;
+ font-weight:800;
+ letter-spacing:3px;
+}
+header p{
+ font-size:1.5rem;
+ font-weight:800;
+}
+nav{
+ background:#faf1fa;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ padding:12px;
+ box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+nav button{
+ border:none;
+ padding:10px 22px;
+ border-radius:999px;
+ background:#5ae4e8;
+ font-weight:bold;
+ cursor:pointer;
+}
+section{
+ display:none;
+ max-width:1100px;
+ margin:auto;
+ padding:30px;
+}
+.active{display:block}
+.card{
+ background:var(--card);
+ padding:28px;
+ border-radius:22px;
+ margin:25px 0;
+ box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+.step{
+ background:#f1efff;
+ padding:18px;
+ border-left:6px solid var(--primary);
+ border-radius:12px;
+ margin:18px 0;
+}
+input{
+ padding:8px;
+ border-radius:10px;
+ border:2px solid var(--secondary);
+ width:90px;
+ font-size:1rem;
+}
+button.action{
+ padding:10px 22px;
+ border:none;
+ border-radius:12px;
+ background:var(--primary);
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+canvas{
+ background:white;
+ border-radius:15px;
+ border:1px solid #ddd;
+ margin-top:15px;
+}
+/* มือถือแนวตั้ง */
+@media (max-width:768px){
+
+header{
+ padding:40px 15px;
+}
+
+header h1{
+ font-size:2.2rem;
+}
+
+nav{
+ flex-direction:column;
+}
+
+nav button{
+ width:90%;
+}
+
+input{
+ width:100%;
+}
+
+button.action{
+ width:100%;
+}
+
+canvas{
+ width:100%;
+ height:auto;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📐 MathLab</h1>
+<p>เว็บไซต์คำนวณคณิตศาสตร์และตรีโกณมิติ</p>
+</header>
+
+<nav>
+<button onclick="show('trig')">ตรีโกณ + วงกลม 1 หน่วย</button>
+<button onclick="show('graph')">กราฟตรีโกณมิติ</button>
+<button onclick="show('equation')">สมการกำลังสอง</button>
+<button onclick="show('matrix')">เมทริกซ์</button>
+</nav>
+
+<!-- ================= TRIG ================= -->
+<section id="trig" class="active">
+<div class="card">
+<h2>ตรีโกณมิติ & วงกลม 1 หน่วย</h2>
+
+<div class="step">
+<b>ตรีโกณมิติ เเละ วงกลม1หน่วย</b><br>
+ตรีโกณมิติทั้งหมดอ่านได้จาก “จุดเดียว” บนวงกลม 1 หน่วย<br>วงกลมหนึ่งหน่วย คือ วงกลมที่มีรัศมียาว 1 หน่วย และมีจุดศูนย์กลางอยู่ที่จุด (0,0) โดยเมื่อวัดมุมจากแกน x แล้วลากเส้นไปตัดวงกลม จะได้จุดบนวงกลมที่มีพิกัด (x, y) ซึ่งค่า cos ของมุมคือค่า x และค่า sin ของมุมคือค่า y ทำให้เราหาค่า sin และ cos ของมุมใด ๆ ได้จากตำแหน่งจุดบนวงกลมนั้นs, tan, ค่ากลับ และควอดแรนต์
+</div>
+
+<div class="step">
+<b>sin(ไซน์)</b>
+คือค่าที่บอกว่า “ด้านตรงข้ามมุมนั้นยาวแค่ไหน เมื่อเทียบกับด้านยาวที่สุดของสามเหลี่ยมมุมฉาก”
+พูดง่าย ๆ คือ วัดความชันในแนวตั้งของมุมนั้น<br>
+พิกัดจุดคือ <b>cos (โคไซน์)</b>
+คือค่าที่บอกว่า “ด้านประชิดมุมนั้นยาวแค่ไหน เมื่อเทียบกับด้านยาวที่สุดของสามเหลี่ยมมุมฉาก”
+พูดง่าย ๆ คือ วัดความชันในแนวนอนของมุมนั้น<b>tan (แทนเจนต์)</b>
+คือค่าที่บอกว่า “ความชันของมุม” โดยดูว่า ด้านตรงข้ามยาวเทียบกับด้านประชิดเท่าไร
+ถ้า tan มาก แปลว่ามุมชันมากsec เป็นส่วนกลับของ cos
+cosec (หรือ csc) เป็นส่วนกลับของ sin
+cot เป็นส่วนกลับของ tan<b>(cosθ , sinθ)</b>
+</div>
+
+มุม (องศา):
+<input id="deg" type="number" value="30">
+<button class="action" onclick="calcTrig()">คำนวณ</button>
+
+<canvas id="unit" width="420" height="420"></canvas>
+<div id="trigOut"></div>
+</div>
+</section>
+
+<!-- ================= GRAPH ================= -->
+<section id="graph">
+<div class="card">
+<h2>กราฟ sin(x), cos(x), tan(x)</h2>
+
+<div class="step">
+<b>เอกลักษณ์สำคัญ</b><br>
+ทุกกราฟใช้มุมเดียวกัน แต่รูปทรงต่างกัน<br>
+เห็นภาพ → เข้าใจพฤติกรรมฟังก์ชันทันที
+</div>
+
+<button class="action" onclick="drawSin()">sin</button>
+<button class="action" onclick="drawCos()">cos</button>
+<button class="action" onclick="drawTan()">tan</button>
+
+<canvas id="graphCanvas" width="900" height="380"></canvas>
+</div>
+</section>
+
+<!-- ================= EQUATION ================= -->
+<section id="equation">
+<div class="card">
+<h2>สมการกำลังสอง</h2>
+
+<div class="step">
+<b>เอกลักษณ์สำคัญ</b><br>
+ใช้ค่า D วิเคราะห์ “จำนวนคำตอบ” โดยไม่ต้องเดาทิศทางกราฟ
+</div>
+
+a <input id="ea">
+b <input id="eb">
+c <input id="ec">
+<button class="action" onclick="solve()">แก้สมการ</button>
+
+<div id="eqOut"></div>
+</div>
+</section>
+
+<!-- ================= MATRIX ================= -->
+<section id="matrix">
+<div class="card">
+<h2>เมทริกซ์ 2×2</h2>
+
+<div class="step">
+<b>เอกลักษณ์สำคัญ</b><br>
+determinant บอกทั้ง “พื้นที่” และ “ทิศทาง”
+</div>
+
+|a b|<br>|c d|<br><br>
+a <input id="a"> b <input id="b1"><br>
+c <input id="c"> d <input id="d"><br><br>
+
+<button class="action" onclick="det()">คำนวณ det</button>
+<div id="detOut"></div>
+</div>
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
+ document.getElementById(id).classList.add("active")
+}
+
+/* ===== TRIG ===== */
+function calcTrig(){
+ let d=+deg.value
+ let r=d*Math.PI/180
+ let s=Math.sin(r), c=Math.cos(r), t=Math.tan(r)
+ let csc=1/s, sec=1/c, cot=1/t
+
+ // ===== หา Quadrant =====
+let degNorm = ((d % 360) + 360) % 360
+let quad = ""
+
+if(degNorm === 0 || degNorm === 90 || degNorm === 180 || degNorm === 270){
+  quad = "อยู่บนแกน (ไม่อยู่ในควอแดรนต์ใด)"
+}else if(degNorm > 0 && degNorm < 90){
+  quad = "ควอแดรนต์ที่ I"
+}else if(degNorm > 90 && degNorm < 180){
+  quad = "ควอแดรนต์ที่ II"
+}else if(degNorm > 180 && degNorm < 270){
+  quad = "ควอแดรนต์ที่ III"
+}else{
+  quad = "ควอแดรนต์ที่ IV"
+}
+
+ drawUnit(d)
+
+ trigOut.innerHTML=`
+ <div class="step">
+ <b>องศา → เรเดียน</b><br>
+ ${d}° = ${r.toFixed(4)} rad = ${d}/180π
+ </div>
+
+ <div class="step">
+<b>ตำแหน่งมุมบนวงกลม</b><br>
+มุม ${d}° อยู่ใน <b>${quad}</b>
+</div>
+
+ <div class="step">
+ sinθ=${s.toFixed(4)}<br>
+ cosθ=${c.toFixed(4)}<br>
+ tanθ=${t.toFixed(4)}
+ </div>
+
+ <div class="step">
+ cscθ=${csc.toFixed(4)}<br>
+ secθ=${sec.toFixed(4)}<br>
+ cotθ=${cot.toFixed(4)}
+ </div>
+
+ <div class="step">
+ sin²θ + cos²θ = ${(s*s+c*c).toFixed(4)}
+ </div>
+ `
+}
+
+function drawUnit(d){
+ let ctx=unit.getContext("2d")
+ ctx.setTransform(1,0,0,1,210,210)
+ ctx.clearRect(-210,-210,420,420)
+
+ ctx.strokeStyle="#ccc"
+ ctx.beginPath()
+ ctx.moveTo(-200,0);ctx.lineTo(200,0)
+ ctx.moveTo(0,-200);ctx.lineTo(0,200)
+ ctx.stroke()
+
+ ctx.strokeStyle="#333"
+ ctx.beginPath()
+ ctx.arc(0,0,160,0,Math.PI*2)
+ ctx.stroke()
+
+ // ===== แสดงเลของศารอบวงกลม =====
+ctx.fillStyle = "#333"
+ctx.font = "11px Sarabun"
+
+for(let a = 0; a <= 360; a += 15){
+  let rad = a * Math.PI / 180
+  let x = Math.cos(rad) * 175
+  let y = -Math.sin(rad) * 175
+  ctx.fillText(a + "°", x - 10, y + 4)
+}
+
+ let r=d*Math.PI/180
+ ctx.strokeStyle="#e17055"
+ ctx.beginPath()
+ ctx.moveTo(0,0)
+ ctx.lineTo(Math.cos(r)*160,-Math.sin(r)*160)
+ ctx.stroke()
+}
+
+/* ===== GRAPH (แก้ให้ไม่พัง) ===== */
+const g=document.getElementById("graphCanvas")
+const ctxg=g.getContext("2d")
+
+function clearGraph(){
+ ctxg.setTransform(1,0,0,1,0,0)
+ ctxg.clearRect(0,0,g.width,g.height)
+ ctxg.translate(g.width/2,g.height/2)
+ ctxg.beginPath()
+ ctxg.moveTo(-450,0);ctxg.lineTo(450,0)
+ ctxg.moveTo(0,-180);ctxg.lineTo(0,180)
+ ctxg.stroke()
+}
+function plot(fn,limit){
+ ctxg.beginPath()
+ let start=true
+ for(let x=-360;x<=360;x++){
+  let y=fn(x*Math.PI/180)
+  if(Math.abs(y)>limit){start=true;continue}
+  let px=x, py=-y*70
+  if(start){ctxg.moveTo(px,py);start=false}
+  else ctxg.lineTo(px,py)
+ }
+ ctxg.stroke()
+}
+function drawSin(){clearGraph();plot(Math.sin,2)}
+function drawCos(){clearGraph();plot(Math.cos,2)}
+function drawTan(){clearGraph();plot(Math.tan,5)}
+
+/* ===== EQUATION ===== */
+function solve(){
+ let a=+ea.value,b=+eb.value,c=+ec.value
+ let D=b*b-4*a*c
+ eqOut.innerHTML=`<div class="step">D = ${D}</div>`
+}
+
+/* ===== MATRIX ===== */
+function det(){
+ let A=+a.value,B=+b1.value,C=+c.value,D=+d.value
+ detOut.innerHTML=`<div class="step">det = ${A*D-B*C}</div>`
+}
+</script>
+
+</body>
+</html>
